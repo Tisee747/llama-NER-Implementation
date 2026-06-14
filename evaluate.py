@@ -6,9 +6,7 @@ import os
 from dotenv import load_dotenv
 from seqeval.metrics import classification_report
 
-# ==========================================
 # CONFIGURATION & CONSTANTS
-# ==========================================
 
 # 1. Load Environment Variables
 load_dotenv()
@@ -17,9 +15,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 # Define label mapping based on CoNLL-2003 dataset standards
 CONLL_LABEL_MAPPING = ['O', 'B-PER', 'I-PER', 'B-ORG', 'I-ORG', 'B-LOC', 'I-LOC', 'B-MISC', 'I-MISC']
 
-# ==========================================
 # UTILITY FUNCTIONS
-# ==========================================
 
 def fetch_ner_tags_from_llm(input_text: str) -> str:
     """
@@ -57,7 +53,7 @@ def fetch_ner_tags_from_llm(input_text: str) -> str:
     try:
         response = requests.post(api_url, headers=request_headers, json=payload)
         
-        # Handle Rate Limiting (HTTP 429) gracefully
+        # Handle Rate Limiting (HTTP 429)
         if response.status_code == 429:
             print("[WARNING] API Rate Limit exceeded. Pausing execution for 10 seconds...")
             time.sleep(10)
@@ -76,9 +72,7 @@ def parse_tagged_entities(tagged_response: str) -> list:
     extracted_matches = re.findall(r'@@(.*?)##([A-Z]+)', tagged_response)
     return [{"entity": entity_name.strip(), "label": entity_label} for entity_name, entity_label in extracted_matches]
 
-# ==========================================
 # MAIN EVALUATION PIPELINE
-# ==========================================
 
 def run_evaluation():
     """
@@ -97,7 +91,6 @@ def run_evaluation():
         print(f"[ERROR] Dataset file '{dataset_filepath}' not found. Please verify the filename.")
         return
 
-    # Extract total instances dynamically to ensure >1000 instances requirement is fully met
     total_instances = len(dataset)
     print(f"[INFO] Successfully loaded {total_instances} instances for evaluation.")
 
@@ -149,9 +142,7 @@ def run_evaluation():
         time.sleep(1.5)
         print(f"[INFO] Processed instance {index + 1}/{total_instances} successfully.")
 
-    # ------------------------------------------
     # METRICS CALCULATION
-    # ------------------------------------------
     print("\n" + "="*60)
     print(" EVALUATION RESULTS: NAMED ENTITY RECOGNITION (GPT-NER)")
     print("="*60)
@@ -159,7 +150,7 @@ def run_evaluation():
     evaluation_report = classification_report(all_ground_truth_tags, all_predicted_tags)
     print(evaluation_report)
 
-    # Save results to an output file for presentation purposes
+    # Save results to an output file
     output_filepath = "evaluation_results.txt"
     with open(output_filepath, "w", encoding="utf-8") as output_file:
         output_file.write("GPT-NER Evaluation Results:\n\n")

@@ -1,13 +1,13 @@
 import json
 from datasets import load_dataset
 
-print("Mulai mengunduh dataset CoNLL-2003...")
+print("Downloading dataset CoNLL-2003...")
 
-# 1. Tarik dataset menggunakan nama repository yang baru (eriktks/conll2003)
+# 1. Import dataset
 dataset = load_dataset("eriktks/conll2003")
 small_dataset = dataset['train'].select(range(1500))
 
-# 2. Ekstrak teks dan label aslinya
+# 2. Extract text and label
 data_to_save = []
 for item in small_dataset:
     data_to_save.append({
@@ -15,8 +15,8 @@ for item in small_dataset:
         "ner_tags": item["ner_tags"]
     })
 
-# 3. Simpan ke file JSON lokal
+# 3. Save to JSON
 with open("dataset_conll_1500.json", "w") as f:
     json.dump(data_to_save, f)
 
-print(f"Selesai! {len(small_dataset)} baris data berhasil disimpan ke 'dataset_conll_1500.json'")
+print(f"Download complete! {len(small_dataset)} rows of data successfully saved to 'dataset_conll_1500.json'")

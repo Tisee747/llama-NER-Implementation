@@ -1,0 +1,12 @@
+GPT-NER Evaluation Results:
+
+              precision    recall  f1-score   support
+
+         LOC       0.75      0.84      0.79       957
+        MISC       0.12      0.51      0.19       434
+         ORG       0.62      0.45      0.52       518
+         PER       0.83      0.88      0.85       870
+
+   micro avg       0.48      0.73      0.58      2779
+   macro avg       0.58      0.67      0.59      2779
+weighted avg       0.65      0.73      0.67      2779

@@ -5,7 +5,7 @@ import re
 import os
 from dotenv import load_dotenv
 
-# 1. Load Environment Variables (API Key)
+# 1. Load Environment Variables
 load_dotenv()
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
@@ -22,7 +22,7 @@ def fetch_ner_from_llm(input_text):
         "Content-Type": "application/json"
     }
     
-    # Prompt formulation based on GPT-NER methodology dengan Few-Shot Example
+    # Prompt formulation based on GPT-NER methodology with Few-Shot Example
     prompt_instruction = f"""
     You are a highly accurate Named Entity Recognition (NER) system. 
     Your task is to identify all entities in the text and classify them strictly into one of these 4 categories: PER (Person), ORG (Organization), LOC (Location), MISC (Miscellaneous).
@@ -38,7 +38,7 @@ def fetch_ner_from_llm(input_text):
     Text: {input_text}
     """
     
-    # FORMAT PAYLOAD YANG DIREVISI KHUSUS UNTUK GROQ
+    # PAYLOAD GROQ
     payload = {
         "model": "llama-3.1-8b-instant", 
         "messages": [
@@ -58,7 +58,6 @@ def fetch_ner_from_llm(input_text):
     try:
         response = requests.post(url, headers=headers, json=payload)
         
-        # Tambahan baris ini biar kita tau persis pesannya apa kalau masih error 400
         if response.status_code != 200:
              return f"API Error Detail: {response.text}"
              
@@ -72,10 +71,8 @@ def extract_tagged_entities(tagged_text):
     """
     Extracts entities and their labels formatted as @@Entity##LABEL.
     """
-    # Regex baru untuk nangkep Nama Entitas dan Labelnya sekaligus
     extracted_entities = re.findall(r'@@(.*?)##([A-Z]+)', tagged_text)
     
-    # Ubah formatnya jadi JSON list of dictionary biar gampang dibaca
     formatted_list = [{"entity": ent.strip(), "label": lbl} for ent, lbl in extracted_entities]
     return formatted_list
 
@@ -101,13 +98,13 @@ if st.button("Run NER Extraction", type="primary"):
     else:
         with st.spinner("Processing text through Groq LLM API..."):
             
-            # Step A: Retrieve tagged output from LLM
+            # Retrieve tagged output from LLM
             llm_tagged_output = fetch_ner_from_llm(user_input_text)
             
             st.subheader("1. Raw Output from LLM (Tagged Format)")
             st.code(llm_tagged_output, language="text")
             
-            # Step B: Process the tagged output using Regex
+            # Process the tagged output using Regex
             if "API Error:" not in llm_tagged_output:
                 final_extracted_list = extract_tagged_entities(llm_tagged_output)
                 
