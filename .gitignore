@@ -1,0 +1,10 @@
+# Rahasia
+.env
+
+# Dataset & Evaluasi
+*.json
+*.csv
+*.txt
+
+# Python Cache
+__pycache__/
